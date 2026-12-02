@@ -29,6 +29,7 @@ describe('sales calculations', () => {
     const before = JSON.stringify(data)
     const result = calculateSales(data, { startDate: '2025-03-01', endDate: '2025-03-31' })
     expect(result.orderCount).toBe(55)
+    expect(result.totalCents).toBe(646092)
     expect(result.byLocation.reduce((sum, item) => sum + item.totalCents, 0)).toBe(result.totalCents)
     expect(result.byChannel.reduce((sum, item) => sum + item.totalCents, 0)).toBe(result.totalCents)
     expect(JSON.stringify(data)).toBe(before)
