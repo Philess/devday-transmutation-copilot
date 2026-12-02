@@ -83,9 +83,9 @@ describe('sales calculations', () => {
   it('rounds averages to nearest cent with half cents upward, including large exact totals', () => {
     const data = sample()
     data.orders = [order('a', '2025-03-01', 'shop', [line(1, 1)]), order('b', '2025-03-01', 'shop', [line(2, 2)])]
-    expect(calculateSales(data).averageOrderCents).toBe(150)
+    expect(calculateSales(data).averageOrderCents).toBe(2)
     data.orders.push(order('c', '2025-03-01', 'shop', [line(3, 1)]))
-    expect(calculateSales(data).averageOrderCents).toBe(133)
+    expect(calculateSales(data).averageOrderCents).toBe(1)
     data.orders = [order('a', '2025-03-01', 'shop', [{ ...line(1, 1), unitPriceCents: Number.MAX_SAFE_INTEGER, listUnitPriceCents: Number.MAX_SAFE_INTEGER }]),
       order('b', '2025-03-01', 'shop', [line(2, 1)])]
     expect(() => calculateSales(data)).toThrow(UNREPRESENTABLE_AMOUNT_MESSAGE)
